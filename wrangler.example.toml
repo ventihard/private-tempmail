@@ -1,0 +1,53 @@
+# Copy this file to wrangler.toml during installation.
+# Never put a password, token, or secret in this file.
+name = "private-tempmail"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+
+# The inbox is exposed only through the owner custom domain. workers.dev and
+# preview URLs stay disabled so there is no second login door outside the
+# zone security settings. Deploy only after example.com is Active in
+# Cloudflare and the inbox.example.com hostname has been checked for conflicts.
+routes = [
+  { pattern = "inbox.example.com", custom_domain = true }
+]
+
+# Worker logs are disabled by default so inbox metadata is not retained longer
+# than needed. Enable logs temporarily only while troubleshooting.
+[observability]
+enabled = false
+
+[vars]
+# Recommended path: Cloudflare catch all sends mail to the Worker, then the
+# Worker accepts only the main address and addresses created after login.
+# This prevents random uncreated address guesses from filling the inbox.
+# Active addresses stay active until the owner retires them. Retired
+# addresses are rejected. Create and save an address before using it elsewhere.
+# Stored email is kept for 30 days by default.
+MAIL_DOMAIN = "example.com"
+MAIN_ADDRESS = "main@example.com"
+ACCEPT_MODE = "allowlist"
+ROUTING_MODE = "root_catchall"
+ALLOWED_ADDRESSES = ""
+RETENTION_DAYS = "30"
+MAX_RAW_BYTES = "2000000"
+
+# Literal subdomain alternative, not the recommended path. Use it only if the
+# root domain must be used by another email service. This mode needs one
+# literal Cloudflare rule for every pooled address and has no subdomain catch
+# all rule.
+# MAIL_DOMAIN = "alias.example.com"
+# MAIN_ADDRESS = "main@alias.example.com"
+# ACCEPT_MODE = "allowlist"
+# ROUTING_MODE = "subdomain_literal"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "private-tempmail-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]

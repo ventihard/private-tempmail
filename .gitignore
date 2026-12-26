@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+wrangler.toml
+.dev.vars
+.dev.vars.*
+*.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+*secret*.txt

@@ -1,0 +1,14 @@
+{
+  "description": "Private receive only alias inbox for a personal domain, built with Cloudflare Workers, Email Routing, and D1.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "private-tempmail",
+  "scripts": {
+    "check": "node --check src/lib.js && node --check src/worker.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "license": "MIT"
+}
