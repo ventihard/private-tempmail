@@ -23,7 +23,7 @@ Never ask the owner to paste a password, API token, setup code, session secret, 
 
 ## Phase 1. Audit Before Installation
 
-1. Read `README.md`, `wrangler.example.toml`, the migrations, the source files, and the tests.
+1. Read `README.md`, `docs/INSTALLATION.md`, `wrangler.example.toml`, the migrations, the source files, and the tests.
 2. Run `npm test` and `npm run check`.
 3. Search the repository for real domains, email addresses, account IDs, database IDs, tokens, passwords, hashes, and secrets.
 4. Confirm that example configuration contains only example values.
